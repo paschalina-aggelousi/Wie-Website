@@ -101,8 +101,8 @@ document.querySelectorAll('.expand-link').forEach(function (link) {
 
 
 /* --------------------------------------------------------------------------
-   0b. "READ MORE" POP-UP (News)
-   Clicking "Read more" on a news card shows the whole article in a pop-up.
+   0b. "READ MORE" POP-UP (News & Events)
+   Clicking "Read more" on a news or event card shows the whole article in a pop-up.
    The pop-up shows the text inside the card's hidden .card-full block; if the
    card has none, it shows all the paragraphs of the card. The pop-up is
    created here, so nothing extra is needed in index.html.
@@ -125,9 +125,9 @@ document.querySelectorAll('.expand-link').forEach(function (link) {
     if (event.target === dialog) dialog.close();   // click on the dark background
   });
 
-  // One listener for every "Read more" link of the News section
+  // One listener for every "Read more" link in the News and Events sections
   document.addEventListener('click', function (event) {
-    const link = event.target.closest('#news .card-link');
+    const link = event.target.closest('.card-link');
     if (!link) return;
     const card = link.closest('.card');
     event.preventDefault();
